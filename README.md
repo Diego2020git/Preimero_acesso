@@ -130,3 +130,30 @@ git push origin <branch>  # envie a branch para o repositório remoto
 
 Caso a organização utilize fluxo de Pull Request, abra a PR na plataforma de versionamento para revisão antes do merge.
 
+
+## Nota sobre o sistema de vigilância patrimonial
+
+A implementação do sistema web de vigilância patrimonial foi movida para um repositório separado local em:
+
+- `/workspace/vigilancia_patrimonial_repo`
+
+Isso evita conflito de escopo com este projeto (`Preimero_acesso`).
+
+
+### Publicar o repositório separado (agora)
+
+No terminal, execute os comandos abaixo para conectar o novo repositório a um remote e publicar:
+
+```bash
+cd /workspace/vigilancia_patrimonial_repo
+git branch -M main
+git remote add origin <URL_DO_NOVO_REPOSITORIO>
+git push -u origin main
+```
+
+Se o remote já existir, atualize com:
+
+```bash
+git remote set-url origin <URL_DO_NOVO_REPOSITORIO>
+git push -u origin main
+```
